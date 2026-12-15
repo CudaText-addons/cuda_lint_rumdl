@@ -96,11 +96,14 @@ class Rumdl(Linter):
 
         if not self.ignore_codes and not self.select_codes:
             print(_("rumdl: No config found, using default rules"))
+            # block disabled by AlexeyT to see some errors with sample files
+            '''
             self.select_codes = [
                 'MD001', 'MD011', 'MD024', 'MD025', 'MD042',
                 'MD045', 'MD051', 'MD057', 'MD066', 'MD068',
             ]
             self.ignore_codes = []
+            '''
 
         self.executable = self.rumdl_path
         self.cmd = self.build_cmd()
@@ -223,6 +226,7 @@ class Rumdl(Linter):
         """
         cmd = [
             self.rumdl_path,
+            "--color", "never",
             "check",
             "--output-format=concise",
         ]
