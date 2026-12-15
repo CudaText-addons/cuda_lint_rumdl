@@ -9,14 +9,7 @@ import subprocess
 import tempfile
 from types import MappingProxyType
 
-# TOML parser: tomllib (3.11+), fallback to tomli or toml
-try:
-    import tomllib
-except ImportError:
-    try:
-        import tomli as tomllib
-    except ImportError:
-        import toml as tomllib
+from . import tomli as tomllib
 
 import cudatext_cmd as cmds
 from cuda_lint import Linter
@@ -309,6 +302,7 @@ class Rumdl(Linter):
         try:
             result = subprocess.run(
                 [self.rumdl_path, "--version"],
+                encoding='utf-8',
                 capture_output=True,
                 text=True,
                 timeout=5,
@@ -431,6 +425,7 @@ class Command:
         try:
             return subprocess.run(
                 [linter.rumdl_path] + args,
+                encoding='utf-8',
                 capture_output=True,
                 text=True,
                 timeout=linter.timeout,
@@ -448,7 +443,7 @@ class Command:
 
     def _get_working_dir(self):
         """Get directory of the current file (or None if unsaved)."""
-        filename = ed.get_filename()
+        filename = ed.get_prop(PROP_FN, '')
         if filename:
             return os.path.dirname(filename)
         return None
@@ -724,11 +719,12 @@ class Command:
             cmd.extend(['--enable', ','.join(linter.select_codes)])
         if linter.ignore_codes:
             cmd.extend(['--disable', ','.join(linter.ignore_codes)])
-        cmd.extend(['--stdin-filename', ed.get_filename() or 'untitled.md'])
+        cmd.extend(['--stdin-filename', ed.get_prop(PROP_FN, '') or 'untitled.md'])
 
         try:
             result = subprocess.run(
                 cmd,
+                encoding='utf-8',
                 input=code,
                 capture_output=True,
                 text=True,
@@ -776,12 +772,13 @@ class Command:
             cmd.extend(['--disable', ','.join(linter.ignore_codes)])
 
         cmd.extend(
-            ['--stdin-filename', ed.get_filename() or 'untitled.md']
+            ['--stdin-filename', ed.get_prop(PROP_FN, '') or 'untitled.md']
         )
 
         try:
             result = subprocess.run(
                 cmd,
+                encoding='utf-8',
                 input=code,
                 capture_output=True,
                 text=True,
@@ -837,12 +834,13 @@ class Command:
             cmd.extend(['--disable', ','.join(linter.ignore_codes)])
 
         cmd.extend(
-            ['--stdin-filename', ed.get_filename() or 'untitled.md']
+            ['--stdin-filename', ed.get_prop(PROP_FN, '') or 'untitled.md']
         )
 
         try:
             result = subprocess.run(
                 cmd,
+                encoding='utf-8',
                 input=code,
                 capture_output=True,
                 text=True,
