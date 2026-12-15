@@ -44,7 +44,7 @@ class Rumdl(Linter):
         "timeout": DEFAULT_TIMEOUT,
     })
 
-    syntax = 'markdown'
+    syntax = 'Markdown'
     CONFIG_FILE = 'rumdl.toml'
 
     DEFAULT_CONFIG = MappingProxyType({
