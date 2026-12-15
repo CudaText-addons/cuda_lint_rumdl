@@ -1,5 +1,4 @@
-rumdl short help
-ashed@mediastation:~/.local/bin$ ./rumdl --help
+$ ./rumdl --help
 
 A fast Markdown linter written in Rust (Ru(st) MarkDown Linter)
 Usage: rumdl [OPTIONS] <COMMAND>
