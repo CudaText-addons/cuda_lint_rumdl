@@ -54,15 +54,16 @@ class Rumdl(Linter):
             "MD033",
             "MD041",
         ),
-        "select": (
-            "MD001",
-            "MD003",
-            "MD004",
-            "MD022",
-            "MD025",
-            "MD032",
-            "MD047",
-        ),
+        ### commented by AlexeyT to show more errors on sample files
+        # "select": (
+        #     "MD001",
+        #     "MD003",
+        #     "MD004",
+        #     "MD022",
+        #     "MD025",
+        #     "MD032",
+        #     "MD047",
+        # ),
     })
 
     executable = 'rumdl'
